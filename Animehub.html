@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="hi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RareStudy Anime Hub</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            neon: '#00f0ff',
+                            purple: '#a855f7',
+                            pink: '#ec4899',
+                            dark: '#070913',
+                            card: '#0d1127',
+                            cardBorder: 'rgba(99, 102, 241, 0.2)'
+                        }
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'neon-glow': '0 0 25px -5px rgba(0, 240, 255, 0.4), 0 0 10px -2px rgba(168, 85, 247, 0.3)',
+                        'purple-glow': '0 0 30px -5px rgba(168, 85, 247, 0.5)',
+                        'card-hover': '0 10px 30px -10px rgba(0, 240, 255, 0.3)'
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s linear infinite alternate'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        glow: {
+                            '0%': { opacity: '0.6', filter: 'drop-shadow(0 0 5px #00f0ff)' },
+                            '100%': { opacity: '1', filter: 'drop-shadow(0 0 15px #a855f7)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070913;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+            border: 1px solid rgba(0,240,255,0.2);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4f46e5;
+        }
+        
+        .glass-panel {
+            background: rgba(13, 17, 39, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: linear-gradient(135deg, rgba(20, 26, 58, 0.7) 0%, rgba(10, 13, 30, 0.85) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 240, 255, 0.6);
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px -10px rgba(0, 240, 255, 0.25), 0 0 15px 0 rgba(168, 85, 247, 0.2);
+        }
+
+        .neon-text-cyan {
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.7), 0 0 20px rgba(0, 240, 255, 0.4);
+        }
+        
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 20%, rgba(99, 102, 241, 0.25) 0%, rgba(7, 9, 19, 0.95) 70%);
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-100 font-sans min-h-screen selection:bg-brand-neon selection:text-brand-dark overflow-x-hidden">
+
+    <!-- Canvas BG -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Grid Pattern -->
+    <div class="fixed inset-0 bg-[linear-gradient(to_right,#1f293710_1px,transparent_1px),linear-gradient(to_bottom,#1f293710_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none -z-1"></div>
+
+    <!-- Header -->
+    <nav class="sticky top-0 z-50 glass-panel border-b border-slate-800/80 px-4 lg:px-8 py-3.5">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-neon via-brand-500 to-brand-purple p-0.5 shadow-neon-glow group-hover:scale-105 transition-transform">
+                    <div class="w-full h-full bg-brand-dark rounded-[10px] flex items-center justify-center">
+                        <span class="font-orbitron font-black text-xl bg-gradient-to-r from-brand-neon to-brand-purple bg-clip-text text-transparent">R</span>
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-orbitron font-bold text-lg tracking-wider text-white group-hover:text-brand-neon">RARE<span class="text-brand-neon">STUDY</span></span>
+                    <span class="text-[10px] font-rajdhani tracking-widest text-slate-400 -mt-1 uppercase">Anime Edition</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center relative w-1/3 max-w-md">
+                <i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
+                <input type="text" placeholder="Anime, Series ya Batches search karein..." class="w-full bg-slate-900/80 text-sm text-slate-200 placeholder-slate-500 pl-10 pr-4 py-2 rounded-full border border-slate-700/60 focus:outline-none focus:border-brand-neon focus:ring-1 focus:ring-brand-neon">
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button class="p-2 rounded-xl bg-slate-800/80 text-slate-200 border border-slate-700/60">
+                    <i data-lucide="bell" class="w-5 h-5"></i>
+                </button>
+                <button id="mobile-menu-btn" class="p-2 rounded-xl bg-slate-800/80 text-slate-200 border border-slate-700/60">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Drawer -->
+    <div id="mobile-menu" class="fixed inset-y-0 right-0 z-50 w-72 bg-brand-dark/95 backdrop-blur-2xl border-l border-slate-800 p-6 transform translate-x-full transition-transform duration-300">
+        <div class="flex items-center justify-between pb-6 border-b border-slate-800">
+            <span class="font-orbitron font-bold text-lg text-brand-neon">NAVIGATION</span>
+            <button id="close-menu-btn" class="p-2 rounded-lg bg-slate-800 text-slate-400">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <div class="flex flex-col gap-4 mt-6">
+            <a href="#apps" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-800/40 text-slate-200 hover:text-brand-neon border border-slate-700/40">
+                <i data-lucide="layout-grid" class="w-5 h-5 text-brand-neon"></i>
+                <span>All Anime Apps</span>
+            </a>
+            <a href="#trending" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-800/40 text-slate-200 hover:text-brand-neon border border-slate-700/40">
+                <i data-lucide="flame" class="w-5 h-5 text-amber-400"></i>
+                <span>Trending Shows</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Body -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+        <!-- Hero -->
+        <section class="relative rounded-3xl overflow-hidden border border-slate-800/80 shadow-2xl hero-gradient p-6 sm:p-10 lg:p-12">
+            <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="max-w-2xl space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-neon/10 border border-brand-neon/30 text-brand-neon text-xs font-semibold uppercase tracking-wider">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>Official Platforms</span>
+                    </div>
+
+                    <h1 class="font-orbitron font-black text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-tight">
+                        EXPLORE OUR <span class="bg-gradient-to-r from-brand-neon via-brand-500 to-brand-purple bg-clip-text text-transparent neon-text-cyan">ANIME APPS</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Pick your platform and get instant free access to all premium batches and anime series.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#apps" class="px-7 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-brand-neon to-brand-600 text-slate-950 shadow-neon-glow flex items-center gap-2">
+                            <span>Explore Apps</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Apps Section (Screenshot Match) -->
+        <section id="apps" class="space-y-6">
+            <div class="border-b border-slate-800/80 pb-4">
+                <span class="text-xs font-orbitron text-brand-neon tracking-widest uppercase">OFFICIAL PLATFORMS</span>
+                <h2 class="font-orbitron font-extrabold text-2xl sm:text-3xl text-white">Explore Our Apps</h2>
+                <p class="text-xs text-slate-400 mt-1">Pick your platform and get instant free access to all premium batches.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+
+                <!-- Card 1: Crunchyroll Anime Hub -->
+                <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-6 relative overflow-hidden group">
+                    <div class="space-y-4 relative z-10">
+                        <div class="flex items-start justify-between">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 p-0.5 shadow-lg shadow-orange-500/20">
+                                <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center font-orbitron font-black text-2xl text-orange-400">
+                                    CR
+                                </div>
+                            </div>
+                            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+                                <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
+                                LIVE BATCHES AVAILABLE
+                            </span>
+                        </div>
+
+                        <div>
+                            <h3 class="font-orbitron font-extrabold text-2xl text-white group-hover:text-orange-400 transition-colors">
+                                Crunchyroll Anime
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-1">India's most loved ed-tech & anime stream platform.</p>
+                        </div>
+
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Watch latest simulcasts direct from Japan with high quality hindi dubs and zero ads.
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800/80">
+                        <a href="#" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-semibold text-sm shadow-lg flex items-center justify-center gap-2">
+                            <span>GET FREE ACCESS</span>
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Next Toppers -->
+                <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-6 relative overflow-hidden group">
+                    <div class="space-y-4 relative z-10">
+                        <div class="flex items-start justify-between">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-neon to-brand-500 p-0.5 shadow-lg shadow-brand-neon/20">
+                                <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center font-orbitron font-black text-2xl text-brand-neon">
+                                    NT
+                                </div>
+                            </div>
+                            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-neon/10 border border-brand-neon/30 text-brand-neon text-xs font-semibold">
+                                <span class="w-1.5 h-1.5 bg-brand-neon rounded-full animate-pulse"></span>
+                                PREMIUM COURSES FREE
+                            </span>
+                        </div>
+
+                        <div>
+                            <h3 class="font-orbitron font-extrabold text-2xl text-white group-hover:text-brand-neon transition-colors">
+                                Next Toppers Anime
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-1">Crack competitive prep with high quality content.</p>
+                        </div>
+
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Structured batch programs, top-tier video lectures and notes unlocked for everyone.
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800/80">
+                        <a href="#" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-neon to-brand-600 text-slate-950 font-semibold text-sm shadow-neon-glow flex items-center justify-center gap-2">
+                            <span>LAUNCH APP NOW</span>
+                            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-20 border-t border-slate-800/80 bg-brand-dark/80 py-8 text-center text-xs text-slate-500">
+        © 2026 RareStudy Anime Hub. All rights reserved.
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('translate-x-full'));
+        closeMenuBtn.addEventListener('click', () => mobileMenu.classList.add('translate-x-full'));
+
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.speedY = (Math.random() - 0.5) * 0.4;
+                this.color = Math.random() > 0.5 ? '#00f0ff' : '#a855f7';
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.y < 0) this.y = canvas.height;
+                if (this.y > canvas.height) this.y = 0;
+            }
+
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 40; i++) particles.push(new Particle());
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
